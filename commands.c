@@ -255,9 +255,35 @@ bool cmd_shortcut(int argc, char* argv[]) {
       return false;
     }
   }
-
   return true; /* I assume this function is meant to return true by default?
                     - Bl0xxy */
+}
+
+}
+
+bool hist (int argc, char* argv[])
+{
+  int cmdc = 15;
+  if (argc == 1) {
+    if (argv[1] == "all") {
+      cmdc = -1;
+    } else if (argv[1] > 0) {
+      cmdc = argv[1];
+    } else {
+      printf("Error: Argument not recognized");
+      return false;
+    }
+    if (history.size = 0) {
+      printf("No commands used yet - use some to get started with bachav!");
+    } else {
+      for (int i = 0; i < history.size; i++) {
+        puts(history.histArr[i]);
+      }
+    }
+  } else {
+    printf("Error: Expected one argument, got %d\n", argc - 1);
+    return false;
+  }
 }
 
 bool cmd_ver(int argc, char* argv[]) {

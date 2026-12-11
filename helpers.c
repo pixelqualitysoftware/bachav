@@ -102,3 +102,18 @@ bool WSHORT(const char* name, const char* dir) {
   return true;
 }
 
+int headIndex = 0;
+command shift(command tail) {
+  command head = history.histArr[headIndex];
+  history.histArr[headIndex] = tail;
+  headIndex = (headIndex + 1) % historyMax; 
+  return head;
+}
+
+bool has(float val, float *arr, size_t size) {
+  for(size_t i = 0; i < size / sizeof(*arr); i++) {
+    if(arr[i] == val)
+      return true;
+  }
+  return false;
+}
