@@ -87,11 +87,6 @@ bool cmd_del(int argc, char* argv[]) {
 }
 
 bool cmd_peek(int argc, char *argv[]) {
-  if (argc < 2) {
-    printf("Error: Expected 1 argument, got %d\n", argc - 1);
-    return false;
-  }
-
   //printf("DEBUG-1: argc =%d\n", argc);
 
   bool hasflags = HASFLAGS(argc,argv);
@@ -100,7 +95,9 @@ bool cmd_peek(int argc, char *argv[]) {
   short flagCOUNT = HOWMANYFLAGS(argc,argv);
   DIR *dir = NULL;
 
-  if (flagCOUNT == 0) {
+  if (argc == 1) {
+     dir = opendir(getcwd(cwd, sizeof(cwd)))
+  } else if (flagCOUNT == 0) {
     dir = opendir(argv[1]);
   } else if (flagCOUNT == 1 && argc != 3) {
     //puts("DEBUG-3 : in that one else if block");
